@@ -2,6 +2,17 @@ import type { Association } from './types'
 
 const associationData: Association[] = [
   {
+    title: "ICSC — International Computer Science Competition",
+    images: [
+      "/images/icsc-ambassador.png",
+    ],
+    description:
+      "Ambassadeur officiel de l'ICSC (International Computer Science Competition) pour le Cameroun. Promotion de la compétition, sensibilisation au competitive programming et accompagnement des étudiants de Yaoundé. Page publique : [icscompetition.org/adelmat](https://icscompetition.org/en/adelmat).",
+    roles: ["Ambassadeur officiel", "Approved"],
+    duration: "2026 - Présent",
+    link: "https://icscompetition.org/en/adelmat",
+  },
+  {
     title: "Cellule Projet - Club GI ENSPY",
     images: [
       "/images/gi.jpeg",
