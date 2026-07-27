@@ -2,6 +2,15 @@ import type { Certification } from './types'
 
 const certificationData: Certification[] = [
   {
+    title: "Forum International des métiers du numérique et de l'Entrepreneuriat — 4e édition",
+    source: "10.000 Codeurs & enewGen",
+    description:
+      "Certificat de participation (18 juillet 2026) à la 4e édition du Forum International des métiers du numérique et de l'Entrepreneuriat.\n\n**Ce que j'en ai retiré :**\n\n* **Marketing de soi** — savoir se vendre, captiver l'attention, et valoriser son parcours (mentorat, bilinguisme FR/EN).\n* **Métiers du numérique** — éviter le trop généraliste ; choisir une spécialité (IA, code, data, cloud/DevOps, web/mobile) et la maîtriser en profondeur.\n* **Convaincre les entreprises** — confiance dans le numérique et l'IA, preuves de concept (PoC) et propositions concrètes.\n* **Fondamentaux techniques** — Linux, réseaux, algorithmique et logique comme socle pour porter des solutions utiles.\n* **ODD & entrepreneuriat** — lien développement économique, environnemental et social ; chaîne idée → problème → cible → vente.\n* **Posture professionnelle & employabilité** — ateliers pratiques pour mieux se positionner sur le marché.",
+    image: "/images/cert-10000-codeurs-2026.png",
+    reference: "#",
+    file: "#"
+  },
+  {
     title: "Humboldt Kolleg — Humboldt Research Hub Network Meeting",
     source: "Alexander von Humboldt Stiftung & Federal Ministry of Education and Research (Allemagne), ENSPY",
     description: "Facilitateur lors de la conférence « Beyond Extraction: Designing Culturally-Resilient Technologies for Africa's Digital Sovereignty » (Yaoundé, 11-13 mai 2026). Animation d'échanges sur la souveraineté numérique africaine et les technologies culturellement résilientes.",

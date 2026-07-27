@@ -14,7 +14,8 @@
     "db:migrate": "node scripts/prisma-cli.mjs migrate dev",
     "db:seed": "node scripts/seed.mjs",
     "db:secure": "node scripts/secure-rls.mjs",
-    "db:add-icsc": "node scripts/add-icsc-association.mjs"
+    "db:add-icsc": "node scripts/add-icsc-association.mjs",
+    "db:add-10000-codeurs": "node scripts/add-10000-codeurs-cert.mjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

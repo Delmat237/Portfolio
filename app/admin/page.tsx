@@ -2,18 +2,20 @@
 
 import { useState, useEffect, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Eye, Calendar, Clock, LogOut, Lock, Briefcase, Trophy, Users } from 'lucide-react';
+import { Eye, Calendar, Clock, LogOut, Lock, Briefcase, Trophy, Users, Award } from 'lucide-react';
 import ProjectForm from '@/components/admin/ProjectForm';
 import EducationForm from '@/components/admin/EducationForm';
 import ExperienceForm from '@/components/admin/ExperienceForm';
 import CompetitionForm from '@/components/admin/CompetitionForm';
 import AssociationForm from '@/components/admin/AssociationForm';
+import CertificationForm from '@/components/admin/CertificationForm';
 import ProjectTracker from '@/components/admin/ProjectTracker';
 import ProjectsManager from 'app/admin/components/ProjectsManager';
 import EducationManager from 'app/admin/components/EducationManager';
 import ExperienceManager from 'app/admin/components/ExperienceManager';
 import CompetitionsManager from 'app/admin/components/CompetitionsManager';
 import AssociationsManager from 'app/admin/components/AssociationsManager';
+import CertificationsManager from 'app/admin/components/CertificationsManager';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useProjectsAdmin } from '@/hooks/useProjects';
@@ -21,8 +23,9 @@ import { useEducationAdmin } from '@/hooks/useEducation';
 import { useExperiencesAdmin } from '@/hooks/useExperiences';
 import { useCompetitionsAdmin } from '@/hooks/useCompetitions';
 import { useAssociationsAdmin } from '@/hooks/useAssociations';
+import { useCertificationsAdmin } from '@/hooks/useCertifications';
 import { checkAdminSession, loginAdmin, logoutAdmin } from '@/lib/api-client';
-import type { Project, Education, Experience, Competition, Association } from '@/data/types';
+import type { Project, Education, Experience, Competition, Association, Certification } from '@/data/types';
 
 export default function AdminDashboard() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -35,11 +38,13 @@ export default function AdminDashboard() {
   const [showExperienceForm, setShowExperienceForm] = useState(false);
   const [showCompetitionForm, setShowCompetitionForm] = useState(false);
   const [showAssociationForm, setShowAssociationForm] = useState(false);
+  const [showCertificationForm, setShowCertificationForm] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
   const [editingEducation, setEditingEducation] = useState<Education | null>(null);
   const [editingExperience, setEditingExperience] = useState<Experience | null>(null);
   const [editingCompetition, setEditingCompetition] = useState<Competition | null>(null);
   const [editingAssociation, setEditingAssociation] = useState<Association | null>(null);
+  const [editingCertification, setEditingCertification] = useState<Certification | null>(null);
 
   const {
     items: projects,
@@ -85,6 +90,15 @@ export default function AdminDashboard() {
     updateItem: updateAssociation,
     deleteItem: deleteAssociation,
   } = useAssociationsAdmin();
+
+  const {
+    items: certifications,
+    loading: certificationsLoading,
+    error: certificationsError,
+    createItem: createCertification,
+    updateItem: updateCertification,
+    deleteItem: deleteCertification,
+  } = useCertificationsAdmin();
 
   useEffect(() => {
     void checkAdminSession().then((authenticated) => {
@@ -230,6 +244,30 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleSaveCertification = async (certification: Certification) => {
+    try {
+      if (certification.id) {
+        await updateCertification(certification.id, certification);
+      } else {
+        const { id: _id, ...payload } = certification;
+        await createCertification(payload);
+      }
+      setShowCertificationForm(false);
+      setEditingCertification(null);
+    } catch {
+      alert('Erreur lors de la sauvegarde du certificat');
+    }
+  };
+
+  const handleDeleteCertification = async (id: number) => {
+    if (!window.confirm('Êtes-vous sûr de vouloir supprimer ce certificat ?')) return;
+    try {
+      await deleteCertification(id);
+    } catch {
+      alert('Erreur lors de la suppression');
+    }
+  };
+
   if (authLoading) {
     return (
       <div className="min-h-screen bg-white dark:bg-gray-900 flex items-center justify-center">
@@ -282,10 +320,11 @@ export default function AdminDashboard() {
     { id: 'experience', label: 'Expériences', icon: Briefcase },
     { id: 'competitions', label: 'Compétitions', icon: Trophy },
     { id: 'associations', label: 'Engagements', icon: Users },
+    { id: 'certifications', label: 'Certificats', icon: Award },
     { id: 'tracker', label: 'Suivi Projets', icon: Clock },
   ];
 
-  const dataError = projectsError || educationsError || experiencesError || competitionsError || associationsError;
+  const dataError = projectsError || educationsError || experiencesError || competitionsError || associationsError || certificationsError;
 
   return (
     <main className="min-h-screen transition-colors duration-300">
@@ -409,6 +448,19 @@ export default function AdminDashboard() {
                 )
               )}
 
+              {activeTab === 'certifications' && (
+                certificationsLoading ? (
+                  <p className="text-gray-500">Chargement des certificats…</p>
+                ) : (
+                  <CertificationsManager
+                    certifications={certifications}
+                    onDelete={handleDeleteCertification}
+                    setShowForm={setShowCertificationForm}
+                    setEditingCertification={setEditingCertification}
+                  />
+                )
+              )}
+
               {activeTab === 'tracker' && <ProjectTracker />}
             </motion.div>
           </AnimatePresence>
@@ -466,6 +518,17 @@ export default function AdminDashboard() {
               onClose={() => {
                 setShowAssociationForm(false);
                 setEditingAssociation(null);
+              }}
+            />
+          )}
+
+          {showCertificationForm && (
+            <CertificationForm
+              certification={editingCertification}
+              onSave={handleSaveCertification}
+              onClose={() => {
+                setShowCertificationForm(false);
+                setEditingCertification(null);
               }}
             />
           )}
