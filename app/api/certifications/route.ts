@@ -36,6 +36,8 @@ export async function POST(request: NextRequest) {
       return badRequestResponse('Champs obligatoires manquants')
     }
 
+    const { _min } = await prisma.certification.aggregate({ _min: { sortOrder: true } })
+
     const row = await prisma.certification.create({
       data: {
         title: body.title,
@@ -44,6 +46,7 @@ export async function POST(request: NextRequest) {
         image: body.image,
         reference: body.reference ?? '#',
         file: body.file ?? '#',
+        sortOrder: (_min.sortOrder ?? 0) - 1,
       },
     })
 

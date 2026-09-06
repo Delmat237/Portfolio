@@ -36,6 +36,8 @@ export async function POST(request: NextRequest) {
       return badRequestResponse('Champs obligatoires manquants')
     }
 
+    const { _min } = await prisma.association.aggregate({ _min: { sortOrder: true } })
+
     const row = await prisma.association.create({
       data: {
         title: body.title,
@@ -44,6 +46,7 @@ export async function POST(request: NextRequest) {
         roles: body.roles ?? [],
         duration: body.duration ?? null,
         link: body.link ?? null,
+        sortOrder: (_min.sortOrder ?? 0) - 1,
       },
     })
 

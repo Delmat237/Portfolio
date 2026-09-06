@@ -38,6 +38,8 @@ export async function POST(request: NextRequest) {
       return badRequestResponse('Champs obligatoires manquants')
     }
 
+    const { _min } = await prisma.education.aggregate({ _min: { sortOrder: true } })
+
     const row = await prisma.education.create({
       data: {
         title: body.title,
@@ -48,6 +50,7 @@ export async function POST(request: NextRequest) {
         status: body.status,
         grade: body.grade ?? '',
         skills: body.skills ?? [],
+        sortOrder: (_min.sortOrder ?? 0) - 1,
       },
     })
 

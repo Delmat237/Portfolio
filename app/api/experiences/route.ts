@@ -38,17 +38,19 @@ export async function POST(request: NextRequest) {
 
     const { title, company, period, location, description } = body
 
-    const row = await runDb(() =>
-      prisma.experience.create({
+    const row = await runDb(async () => {
+      const { _min } = await prisma.experience.aggregate({ _min: { sortOrder: true } })
+      return prisma.experience.create({
         data: {
           title,
           company,
           location: location ?? '',
           period,
           description: description ?? [],
+          sortOrder: (_min.sortOrder ?? 0) - 1,
         },
       })
-    )
+    })
 
     return NextResponse.json(toExperience(row), { status: 201 })
   } catch (error) {

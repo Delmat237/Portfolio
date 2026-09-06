@@ -39,6 +39,8 @@ export async function POST(request: NextRequest) {
       return badRequestResponse('Champs obligatoires manquants')
     }
 
+    const { _min } = await prisma.project.aggregate({ _min: { sortOrder: true } })
+
     const row = await prisma.project.create({
       data: {
         title: body.title,
@@ -50,6 +52,7 @@ export async function POST(request: NextRequest) {
         github: body.github ?? '#',
         status: body.status,
         demo: body.demo ?? '#',
+        sortOrder: (_min.sortOrder ?? 0) - 1,
       },
     })
 

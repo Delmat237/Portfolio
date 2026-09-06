@@ -38,6 +38,8 @@ export async function POST(request: NextRequest) {
       return badRequestResponse('Champs obligatoires manquants')
     }
 
+    const { _min } = await prisma.competition.aggregate({ _min: { sortOrder: true } })
+
     const row = await prisma.competition.create({
       data: {
         title: body.title,
@@ -48,6 +50,7 @@ export async function POST(request: NextRequest) {
         technologies: body.technologies ?? [],
         link: body.link ?? '#',
         image: body.image,
+        sortOrder: (_min.sortOrder ?? 0) - 1,
       },
     })
 
