@@ -2,6 +2,19 @@ import type { Project } from './types'
 
 const projectData: Project[] = [
   {
+    id: 10,
+    title: 'Yowyob ERP : Accounting & Analytical',
+    description:
+      "Solution ERP de comptabilité et de comptabilité analytique développée lors de mon stage chez Yowyob Inc. Ltd : gestion des opérations financières et analyse de l'activité des entreprises, avec une interface web sécurisée par authentification.",
+    image: '/images/logo.svg',
+    technologies: ['ERP', 'Comptabilité', 'Application Web'],
+    category: 'Full-Stack',
+    tag: 'Stage Yowyob Inc. Ltd',
+    github: '#',
+    status: 'Terminé',
+    demo: 'https://accounting.yowyob.com/'
+  },
+  {
     id: 8,
     title: 'AgroVoice-IA',
     description:

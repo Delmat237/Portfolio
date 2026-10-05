@@ -21,6 +21,9 @@ import {
   Boxes,
   Terminal,
   Globe,
+  ShieldCheck,
+  Smartphone,
+  Plug,
 } from 'lucide-react'
 import type { SkillCategory } from './types'
 
@@ -78,6 +81,18 @@ const skillData: SkillCategory[] = [
       { name: 'MongoDB', level: 'intermediate', icon: Database },
       { name: 'ScyllaDB', level: 'learning', icon: HardDrive },
       { name: 'SQLite', level: 'expert', icon: Database },
+      { name: 'PostGIS (géolocalisation)', level: 'learning', icon: Database },
+    ]
+  },
+  {
+    titleKey: 'web',
+    type: 'technical',
+    skills: [
+      { name: 'Applications web full-stack', level: 'expert', icon: Globe },
+      { name: 'PWA (Progressive Web Apps)', level: 'intermediate', icon: Smartphone },
+      { name: 'API REST & intégrations tierces', level: 'expert', icon: Plug },
+      { name: 'Authentification & sécurité web', level: 'intermediate', icon: ShieldCheck },
+      { name: 'RGPD & protection des données', level: 'learning', icon: ShieldCheck },
     ]
   },
   {

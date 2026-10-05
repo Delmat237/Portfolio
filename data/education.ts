@@ -2,6 +2,17 @@ import type { Education } from './types'
 
 const educationData: Education[] = [
   {
+    id: 6,
+    title: "Double diplôme - Ingénieur, spécialisation Data & IA",
+    institution: "ENSTA Paris (Institut Polytechnique de Paris)",
+    location: "Palaiseau, France",
+    period: "2026-2027",
+    description: "Double diplôme avec l'ENSPY, avec une spécialisation en Data & Intelligence Artificielle.",
+    status: "En cours",
+    grade: "",
+    skills: ["Data & IA", "Apprentissage automatique", "Optimisation", "Mathématiques appliquées", "Vision par ordinateur", "Systèmes multi-agents"]
+  },
+  {
     id: 1,
     title: "4 ème année Génie Informatique",
     institution: "Ecole National Supérieure Polytechnique de Yaoundé (ENSPY)",
