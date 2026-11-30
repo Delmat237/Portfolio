@@ -1,0 +1,20 @@
+name: Keep Supabase awake
+
+# Supabase met en pause les projets gratuits après ~7 jours sans activité.
+# Cette requête lit la base tous les 3 jours ; si elle échoue (HTTP != 200),
+# le workflow échoue et GitHub envoie un e-mail.
+on:
+  schedule:
+    - cron: "0 6 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping a database-backed endpoint
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 \
+            https://azangue-leonel-portfolio.vercel.app/api/experiences/1)
+          echo "HTTP $code"
+          test "$code" = "200"
