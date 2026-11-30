@@ -2,14 +2,17 @@ import type { Experience } from './types'
 
 const experienceData: Experience[] = [
   {
-    title: 'Stagiaire Data & IA',
-    company: 'ANTIC (Agence Nationale des TIC)',
+    title: 'Stagiaire Cybersécurité & Modélisation des SI — Projet SAARIVA',
+    company: 'ANTIC — CIRT (Centre de Réponse aux Incidents de Sécurité Informatique)',
     location: 'Yaoundé, Cameroun',
     period: 'Juillet - Septembre 2026',
     description: [
-      'Traitement, nettoyage et analyse de données pour des projets numériques de l\'agence',
-      'Modélisation machine learning et automatisation de tâches',
-      'Contribution à des outils data internes'
+      'Cadrage de SAARIVA (Système Automatisé d\'Analyse de Risques et d\'Identification des Vulnérabilités d\'Architecture) : état de l\'art, cahier des charges, étude du standard CVSS',
+      'Benchmark des outils de modélisation de SI, choix d\'un modèle pivot en graphe (Neo4j, Cytoscape.js)',
+      'Formalisation mathématique d\'un SI, de ses vulnérabilités et des chemins d\'attaque (graphe de propriétés, invariants)',
+      'Threat modeling STRIDE et PASTA pour le moteur d\'analyse de risques',
+      'Analyse et conception UML du module de modélisation : éditeur graphique, import d\'architectures (ArchiMate), versionnage',
+      'Ingestion des bulletins de sécurité du CIRT en catalogue d\'actifs structuré (JSON)'
     ]
   },
   {
