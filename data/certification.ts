@@ -71,8 +71,8 @@ const certificationData: Certification[] = [
     source: "Open Classroom",
     description: "Maîtrise des concepts fondamentaux de la programmation en C",
     image: "/images/certiC.png",
-    reference: "https://openclassroomscom/fr/course-certificates/2277235695",
-    file: "/c-programming-certification.pdf"
+    reference: "https://openclassrooms.com/fr/course-certificates/2277235695",
+    file: "#"
   },
   {
     title: "Certification en Deep Learning",
@@ -80,7 +80,7 @@ const certificationData: Certification[] = [
     description: "Fondamentaux des réseaux de neurones et applications pratiques",
     image: "/images/certiDL.png",
     reference: "https://openclassrooms.com/fr/course-certificates/6610372763",
-    file: "/deep-learning-certification.pdf"
+    file: "#"
   },
   {
     title: "Certification en Développement Web",
@@ -88,7 +88,7 @@ const certificationData: Certification[] = [
     description: "Développement front-end avec React",
     image: "/images/certReact.png",
     reference: "https://openclassrooms.com/fr/course-certificates/2802769241",
-    file: "/web-development-certification.pdf"
+    file: "#"
   }
 ]
 

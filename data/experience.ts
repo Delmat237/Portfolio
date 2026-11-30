@@ -2,6 +2,17 @@ import type { Experience } from './types'
 
 const experienceData: Experience[] = [
   {
+    title: 'Stagiaire Data & IA',
+    company: 'ANTIC (Agence Nationale des TIC)',
+    location: 'Yaoundé, Cameroun',
+    period: 'Juillet - Septembre 2026',
+    description: [
+      'Traitement, nettoyage et analyse de données pour des projets numériques de l\'agence',
+      'Modélisation machine learning et automatisation de tâches',
+      'Contribution à des outils data internes'
+    ]
+  },
+  {
     title: 'Formateur Python & Machine Learning',
     company: 'Cellule IA — Club GI, ENSPY',
     location: 'Yaoundé, Cameroun',
@@ -25,19 +36,7 @@ const experienceData: Experience[] = [
   },
   {
     title: 'Développeur Full-stack (Stage)',
-    company: 'Sous supervision du Pr. Dr. Ing Thomas Djotio',
-    location: 'Yaoundé, Cameroun',
-    period: 'Juin - Septembre 2025',
-    description: [
-      'Création d\'interfaces utilisateur modernes avec FlutterFlow',
-      'Intégration d\'APIs REST et GraphQL',
-      'Optimisation des performances et SEO',
-      'Collaboration étroite avec les équipes Backend et Model'
-    ]
-  },
-  {
-    title: 'Développeur Frontend (Stage)',
-    company: 'TOGETTECH',
+    company: 'TOGETTECH — encadrement Pr. Dr. Ing. Thomas Djotio',
     location: 'Yaoundé, Cameroun',
     period: 'Juin - Septembre 2025',
     description: [

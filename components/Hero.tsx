@@ -112,7 +112,7 @@ const Hero = () => {
             >
               {[
                 { icon: Github, href: 'https://github.com/Delmat237', label: 'Delmat237' },
-                { icon: Linkedin, href: 'https://linkedin.com/leonel-azangue', label: 'leonel-azangue' },
+                { icon: Linkedin, href: 'https://www.linkedin.com/in/leonel-azangue', label: 'leonel-azangue' },
                 { icon: Mail, href: `mailto:${CONTACT_EMAIL}`, label: CONTACT_EMAIL },
                 { icon: Phone, href: CONTACT_WHATSAPP, label: CONTACT_PHONE, external: true },
               ].map((social) => (
