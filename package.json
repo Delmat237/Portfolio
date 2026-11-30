@@ -17,7 +17,8 @@
     "db:add-icsc": "node scripts/add-icsc-association.mjs",
     "db:add-10000-codeurs": "node scripts/add-10000-codeurs-cert.mjs",
     "db:add-ensta": "node scripts/add-ensta-education.mjs",
-    "db:add-yowyob": "node scripts/add-yowyob-project.mjs"
+    "db:add-yowyob": "node scripts/add-yowyob-project.mjs",
+    "db:add-hickathon7": "node scripts/add-hickathon7-competition.mjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

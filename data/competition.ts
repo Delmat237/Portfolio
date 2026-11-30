@@ -2,6 +2,16 @@ import type { Competition } from './types'
 
 const competitionData: Competition[] = [
   {
+    title: "Hi!ckathon #7 — Hi! PARIS (HEC Paris × IP Paris)",
+    position: "Finaliste",
+    description: "Finaliste parmi 65 équipes et plus de 400 étudiants, sur le thème « AI & Democracy » (ENSTA Paris, novembre 2026). Projet « When does anger become a climate? » : estimation de la valence et de l'arousal de 372 812 discours de quatre parlements (Assemblée nationale, Sénat, House of Commons, Congrès américain) sans données étiquetées ni modèle pré-entraîné (CCC 0,61 / 0,75 au classement intermédiaire), puis règle statistique publique, fixée à l'avance, pour distinguer un pic de colère d'un climat durable, avec tests de robustesse. Pitch en finale lors de la cérémonie de clôture.",
+    date: "2026",
+    team: "Équipe 5 (5 membres)",
+    technologies: ["NLP", "Machine Learning", "LightGBM", "Python", "Statistiques"],
+    link: "https://pitch-hi-paris.vercel.app/",
+    image: "/images/hickathon7-team5.jpeg"
+  },
+  {
     title: "Cursor Hackathon — J.U.I.N 2026",
     position: "2ème place",
     description: "2ème place (Prix : 600 $ de crédits Cursor) avec « DataPipe », une solution d'ETL (Extract, Transform, Load) visuel pour les flux de données bancaires complexes. Interface web nodale en glisser-déposer pour orchestrer l'import (CSV/JSON/SQL), le nettoyage, le filtrage et l'anonymisation sécurisée, augmentée d'un assistant IA traduisant des instructions en langage naturel en code de transformation (requêtes SQL, scripts de nettoyage). Université de Yaoundé I.",
